@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Child-Friendly Islamic App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', cursive, sans-serif;
+            background: linear-gradient(135deg, #f4d03f, #f7dc6f);
+            min-height: 100vh;
+            color: #2c3e50;
+        }
+
+        .header {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            margin: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            color: #1b4f72;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            color: #566573;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 25px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: 3px solid transparent;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            border-color: #f39c12;
+            box-shadow: 0 20px 40px rgba(243, 156, 18, 0.4);
+        }
+
+        .feature-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        .feature-title {
+            font-size: 1.8rem;
+            color: #1b4f72;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .feature-description {
+            font-size: 1.1rem;
+            color: #566573;
+            line-height: 1.6;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            margin: 2% auto;
+            padding: 30px;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            animation: slideIn 0.4s ease;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close {
+            color: #e74c3c;
+            float: right;
+            font-size: 2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .close:hover {
+            color: #c0392b;
+            transform: scale(1.2);
+        }
+
+        .prayer-times {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .prayer-card {
+            background: linear-gradient(135deg, #3498db, #5dade2);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .prayer-card:hover {
+            transform: scale(1.05);
+        }
+
+        .prayer-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .current-prayer {
+            border: 3px solid #f39c12;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(243, 156, 18, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(243, 156, 18, 0); }
+        }
+
+        .wudhu-steps {
+            display: grid;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .wudhu-step {
+            background: rgba(46, 204, 113, 0.1);
+            border-left: 5px solid #2ecc71;
+            padding: 20px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .wudhu-step:hover {
+            background: rgba(46, 204, 113, 0.2);
+            transform: translateX(5px);
+        }
+
+        .wudhu-step h3 {
+            color: #27ae60;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+
+        .quiz-container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .question-card {
+            background: rgba(155, 89, 182, 0.1);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 2px solid #9b59b6;
+        }
+
+        .question {
+            font-size: 1.3rem;
+            color: #8e44ad;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .options {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option {
+            background: white;
+            border: 2px solid #ddd;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: left;
+        }
+
+        .option:hover {
+            border-color: #9b59b6;
+            background: rgba(155, 89, 182, 0.1);
+            transform: translateX(5px);
+        }
+
+        .option.correct {
+            background: #d5f4e6;
+            border-color: #2ecc71;
+            color: #27ae60;
+            animation: correctAnswer 0.5s ease;
+        }
+
+        .option.incorrect {
+            background: #fadbd8;
+            border-color: #e74c3c;
+            color: #c0392b;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes correctAnswer {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .game-card {
+            background: linear-gradient(135deg, #f39c12, #f7dc6f);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            color: white;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(243, 156, 18, 0.3);
+        }
+
+        .game-card:hover {
+            transform: scale(1.1) rotate(2deg);
+        }
+
+        .memory-game {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            max-width: 400px;
+            margin: 20px auto;
+        }
+
+        .memory-card {
+            aspect-ratio: 1;
+            background: linear-gradient(135deg, #3498db, #5dade2);
+            border-radius: 10px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+
+        .memory-card:hover {
+            transform: scale(1.1);
+            border-color: #f39c12;
+        }
+
+        .memory-card.flipped {
+            background: linear-gradient(135deg, #fff, #f8f9fa);
+            color: #2c3e50;
+            border: 2px solid #3498db;
+            transform: rotateY(180deg);
+        }
+
+        .memory-card.matched {
+            background: linear-gradient(135deg, #2ecc71, #58d68d);
+            border-color: #27ae60;
+            animation: matchedCard 0.6s ease;
+        }
+
+        @keyframes matchedCard {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .score {
+            text-align: center;
+            font-size: 1.2rem;
+            margin: 20px 0;
+            font-weight: bold;
+            color: #2c3e50;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #e74c3c, #ec7063);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            margin: 10px;
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(231, 76, 60, 0.5);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .greeting-display {
+            background: linear-gradient(135deg, #16a085, #48c9b0);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            text-align: center;
+            margin: 20px 0;
+            box-shadow: 0 10px 30px rgba(22, 160, 133, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .greeting-display:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(22, 160, 133, 0.4);
+        }
+
+        .arabic-text {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .translation {
+            font-size: 1.3rem;
+            opacity: 0.9;
+        }
+
+        .word-game {
+            background: rgba(52, 152, 219, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+
+        .word-display {
+            font-size: 2rem;
+            text-align: center;
+            margin: 20px 0;
+            color: #2c3e50;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            border: 3px solid #3498db;
+        }
+
+        .letters-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .letter-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .letter-btn:hover {
+            background: #2980b9;
+            transform: scale(1.1);
+        }
+
+        .letter-btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .coloring-container {
+            text-align: center;
+            padding: 20px;
+        }
+
+        .coloring-canvas {
+            border: 3px solid #3498db;
+            border-radius: 15px;
+            cursor: crosshair;
+            margin: 20px auto;
+            display: block;
+        }
+
+        .color-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+
+        .color-btn {
+            width: 40px;
+            height: 40px;
+            border: 3px solid #ddd;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .color-btn:hover, .color-btn.selected {
+            transform: scale(1.2);
+            border-color: #2c3e50;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+                margin: 5% auto;
+            }
+
+            .memory-game {
+                grid-template-columns: repeat(3, 1fr);
+                max-width: 300px;
+            }
+
+            .feature-icon {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🌙 Child-Friendly Islamic App ⭐</h1>
+            <p>By Memon Aynul Arifbhai - IT Student</p>
+            <p>Learn Islam in a fun and interactive way!</p>
+            <p id="islamic-date" style="font-size: 0.9rem; color: #7f8c8d; margin-top: 10px;"></p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card" onclick="openModal('prayerModal')">
+                <div class="feature-icon">🕌</div>
+                <div class="feature-title">Daily Prayer Guide</div>
+                <div class="feature-description">Learn about the five daily prayers with times and easy instructions</div>
+            </div>
+
+            <div class="feature-card" onclick="openModal('wudhuModal')">
+                <div class="feature-icon">🚿</div>
+                <div class="feature-title">How to Perform Wudhu</div>
+                <div class="feature-description">Step-by-step guide to perform wudhu (ablution) correctly</div>
+            </div>
+
+            <div class="feature-card" onclick="openModal('greetingModal')">
+                <div class="feature-icon">👋</div>
+                <div class="feature-title">Islamic Greetings</div>
+                <div class="feature-description">Learn how to say As-Salamu Alaikum and other Islamic greetings</div>
+            </div>
+
+            <div class="feature-card" onclick="openModal('quizModal')">
+                <div class="feature-icon">📝</div>
+                <div class="feature-title">Islamic Quiz</div>
+                <div class="feature-description">Test your knowledge with fun Islamic questions and answers</div>
+            </div>
+
+            <div class="feature-card" onclick="openModal('gamesModal')">
+                <div class="feature-icon">🎮</div>
+                <div class="feature-title">Islamic Games</div>
+                <div class="feature-description">Play educational games to learn about Islam in a fun way</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Prayer Modal -->
+    <div id="prayerModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('prayerModal')">&times;</span>
+            <h2 style="text-align: center; color: #1b4f72; margin-bottom: 20px;">🕌 Daily Prayer Guide</h2>
+            
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div id="current-time" style="font-size: 1.5rem; color: #2c3e50; background: rgba(255, 255, 255, 0.8); padding: 10px; border-radius: 10px;"></div>
+            </div>
+            
+            <div class="prayer-times" id="prayer-times-container">
+                <!-- Prayer cards will be populated by JavaScript -->
+            </div>
+
+            <div style="background: rgba(52, 152, 219, 0.1); padding: 20px; border-radius: 15px; margin-top: 20px;">
+                <h3 style="color: #2980b9; margin-bottom: 15px;">🤲 How to Pray:</h3>
+                <ol style="line-height: 2; font-size: 1.1rem;">
+                    <li>Face the Qibla (direction of Mecca)</li>
+                    <li>Make sure you are clean (perform wudhu)</li>
+                    <li>Stand straight and say "Allahu Akbar"</li>
+                    <li>Recite Surah Al-Fatiha</li>
+                    <li>Bow down (Ruku) and praise Allah</li>
+                    <li>Stand up and then prostrate (Sujud)</li>
+                    <li>Sit and then prostrate again</li>
+                    <li>Repeat as needed for each prayer</li>
+                </ol>
+            </div>
+        </div>
+    </div>
+
+    <!-- Wudhu Modal -->
+    <div id="wudhuModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('wudhuModal')">&times;</span>
+            <h2 style="text-align: center; color: #27ae60; margin-bottom: 20px;">🚿 How to Perform Wudhu</h2>
+            
+            <div class="wudhu-steps">
+                <div class="wudhu-step">
+                    <h3>1. Make Intention (Niyyah)</h3>
+                    <p>In your heart, make the intention to perform wudhu for the sake of Allah</p>
+                </div>
+                <div class="wudhu-step">
+                    <h3>2. Say Bismillah</h3>
+                    <p>Begin by saying "Bismillah" (In the name of Allah)</p>
+                </div>
+                <div class="wudhu-step">
+                    <h3>3. Wash Hands</h3>
+                    <p>Wash both hands up to the wrists three times</p>
+                </div>
+                <div class="wudhu-step">
+                    <h3>4. Rinse Mouth</h3>
+                    <p>Rinse your mouth three times, swishing water around</p>
+                </div>
+                <div class="wudhu-step">
+                    <h3>5. Clean Nose</h3>
+                    <p>Sniff water into your nostrils and blow it out three times</p>
+                </div>
+                <div class="wudhu-step">
+                    <h3>6. Wash Face</h3>
+                    <p>Wash your entire face three times from forehead to chin</p>
+                </div>
+                <div class="wudhu-step">
+                    <h3>7. Wash Arms</h3>
+                    <p>Wash both arms up to the elbows three times, starting with the right</p>
+                </div>
+                <div class="wudhu-step">
+                    <h3>8. Wipe Head</h3>
+                    <p>Wet your hands and wipe over your head once</p>
+                </div>
+                <div class="wudhu-step">
+                    <h3>9. Wash Feet</h3>
+                    <p>Wash both feet up to the ankles three times, starting with the right</p>
+                </div>
+            </div>
+
+            <div style="background: rgba(46, 204, 113, 0.1); padding: 20px; border-radius: 15px; margin-top: 20px; text-align: center;">
+                <h3 style="color: #27ae60; margin-bottom: 10px;">✨ After Wudhu, say:</h3>
+                <div style="font-size: 1.2rem; color: #2c3e50;">"Ash-hadu alla ilaha illa Allah, wa ash-hadu anna Muhammadan rasul Allah"</div>
+                <div style="font-size: 1rem; color: #7f8c8d; margin-top: 10px;">"I testify that there is no god but Allah, and Muhammad is His messenger"</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Greeting Modal -->
+    <div id="greetingModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('greetingModal')">&times;</span>
+            <h2 style="text-align: center; color: #16a085; margin-bottom: 20px;">👋 Islamic Greetings</h2>
+            
+            <div class="greeting-display">
+                <div class="arabic-text">السلام عليكم</div>
+                <div class="translation">As-Salamu Alaikum</div>
+                <div style="margin-top: 15px; font-size: 1.1rem;">"Peace be upon you"</div>
+                <button class="btn" onclick="playGreetingSound('salam')" style="margin-top: 15px;">🔊 Play Sound</button>
+            </div>
+
+            <div class="greeting-display" style="background: linear-gradient(135deg, #8e44ad, #a569bd);">
+                <div class="arabic-text">وعليكم السلام</div>
+                <div class="translation">Wa Alaikum As-Salam</div>
+                <div style="margin-top: 15px; font-size: 1.1rem;">"And upon you peace" (Reply)</div>
+                <button class="btn" onclick="playGreetingSound('reply')" style="margin-top: 15px;">🔊 Play Sound</button>
+            </div>
+
+            <div style="background: rgba(22, 160, 133, 0.1); padding: 20px; border-radius: 15px; margin-top: 20px;">
+                <h3 style="color: #16a085; margin-bottom: 15px;">🌟 Other Important Phrases:</h3>
+                <div style="line-height: 2.5; font-size: 1.1rem;">
+                    <div><strong>Bismillah</strong> - In the name of Allah</div>
+                    <div><strong>Alhamdulillah</strong> - All praise is due to Allah</div>
+                    <div><strong>SubhanAllah</strong> - Glory be to Allah</div>
+                    <div><strong>Allahu Akbar</strong> - Allah is the Greatest</div>
+                    <div><strong>La ilaha illa Allah</strong> - There is no god but Allah</div>
+                    <div><strong>Astaghfirullah</strong> - I seek forgiveness from Allah</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quiz Modal -->
+    <div id="quizModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('quizModal')">&times;</span>
+            <h2 style="text-align: center; color: #8e44ad; margin-bottom: 20px;">📝 Islamic Quiz</h2>
+            
+            <div class="quiz-container">
+                <div class="score">Score: <span id="score">0</span>/<span id="total-questions">10</span></div>
+                
+                <div id="question-container">
+                    <div class="question-card">
+                        <div class="question" id="question-text">Click "Start Quiz" to begin!</div>
+                        <div class="options" id="options-container"></div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn" id="quiz-action-btn" onclick="startQuiz()">Start Quiz</button>
+                    <button class="btn" onclick="resetQuiz()">Reset Quiz</button>
+                </div>
+
+                <div id="quiz-results" style="display: none; text-align: center; margin-top: 20px; padding: 20px; background: rgba(46, 204, 113, 0.1); border-radius: 15px;">
+                    <h3 style="color: #27ae60;">Quiz Complete! 🎉</h3>
+                    <p id="final-score"></p>
+                    <p id="performance-message"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Games Modal -->
+    <div id="gamesModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('gamesModal')">&times;</span>
+            <h2 style="text-align: center; color: #f39c12; margin-bottom: 20px;">🎮 Islamic Games</h2>
+            
+            <div id="games-menu" class="games-grid">
+                <div class="game-card" onclick="showMemoryGame()">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🧠</div>
+                    <div>Memory Game</div>
+                    <div style="font-size: 0.9rem; margin-top: 10px;">Match Islamic symbols and words!</div>
+                </div>
+                <div class="game-card" onclick="showWordGame()">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🔤</div>
+                    <div>Word Builder</div>
+                    <div style="font-size: 0.9rem; margin-top: 10px;">Build Islamic words from letters!</div>
+                </div>
+                <div class="game-card" onclick="showColorGame()">
+                    <div style="font-size: 3rem; margin-bottom: 15px;">🎨</div>
+                    <div>Color & Learn</div>
+                    <div style="font-size: 0.9rem; margin-top: 10px;">Color Islamic art and learn!</div>
+                </div>
+            </div>
+
+            <!-- Memory Game -->
+            <div id="memory-game-container" style="display: none;">
+                <h3 style="text-align: center; color: #2c3e50; margin-bottom: 20px;">🧠 Memory Game</h3>
+                <div class="score">Matches: <span id="matches">0</span>/8 | Attempts: <span id="attempts">0</span></div>
+                <div class="memory-game" id="memory-board"></div>
+                <div style="text-align: center; margin-top: 20px;">
+                    <button class="btn" onclick="resetMemoryGame()">New Game</button>
+                    <button class="btn" onclick="showGamesMenu()">Back to Games</button>
+                </div>
+            </div>
+
+            <!-- Word Game -->
+            <div id="word-game-container" style="display: none;">
+                <h3 style="text-align: center; color: #2c3e50; margin-bottom: 20px;">🔤 Word Builder</h3>
+                <div class="word-game">
+                    <div style="text-align: center; margin-bottom: 20px;">
+                        <p style="font-size: 1.2rem; color: #3498db;">Build the word: <strong id="word-hint"></strong></p>
+                    </div>
+                    <div class="word-display" id="word-display">_ _ _ _ _</div>
+                    <div class="letters-container" id="letters-container"></div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <div class="score">Score: <span id="word-score">0</span> | Words: <span id="words-completed">0</span>/5</div>
+                        <button class="btn" onclick="resetWordGame()">New Word</button>
+                        <button class="btn" onclick="showGamesMenu()">Back to Games</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Coloring Game -->
+            <div id="color-game-container" style="display: none;">
+                <h3 style="text-align: center; color: #2c3e50; margin-bottom: 20px;">🎨 Color & Learn</h3>
+                <div class="coloring-container">
+                    <canvas id="coloring-canvas" class="coloring-canvas" width="400" height="400"></canvas>
+                    <div class="color-palette" id="color-palette"></div>
+                    <div style="text-align: center; margin-top: 20px;">
+                        <button class="btn" onclick="clearCanvas()">Clear Canvas</button>
+                        <button class="btn" onclick="nextColoringPage()">Next Design</button>
+                        <button class="btn" onclick="showGamesMenu()">Back to Games</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let currentQuestion = 0;
+        let score = 0;
+        let selectedOption = null;
+        let quizStarted = false;
+        
+        // Memory game variables
+        const memorySymbols = ['🕌', '📿', '🌙', '⭐', '🤲', '📖', '☪️', '🕋'];
+        let memoryCards = [];
+        let flippedCards = [];
+        let matches = 0;
+        let attempts = 0;
+        
+        // Word game variables
+        const islamicWords = [
+            { word: 'ISLAM', hint: 'The religion of peace', meaning: 'Submission to Allah' },
+            { word: 'ALLAH', hint: 'The name of God in Arabic', meaning: 'The One and Only God' },
+            { word: 'QURAN', hint: 'The holy book of Islam', meaning: 'The final revelation' },
+            { word: 'SALAH', hint: 'The daily prayers', meaning: 'Connection with Allah' },
+            { word: 'HAJJ', hint: 'Pilgrimage to Mecca', meaning: 'The fifth pillar of Islam' }
+        ];
+        let currentWordIndex = 0;
+        let currentWordProgress = [];
+        let wordScore = 0;
+        let wordsCompleted = 0;
+        
+        // Coloring game variables
+        let canvas, ctx;
+        let isDrawing = false;
+        let currentColor = '#000000';
+        let currentDesign = 0;
+        const colors = ['#000000', '#FF0000', '#00FF00', '#0000FF', '#FFFF00', '#FF00FF', '#00FFFF', '#FFA500', '#800080', '#FFC0CB'];
+
+        // Quiz questions
+        const quizQuestions = [
+            {
+                question: "How many times do Muslims pray each day?",
+                options: ["3 times", "4 times", "5 times", "6 times"],
+                correct: 2
+            },
+            {
+                question: "What is the first pillar of Islam?",
+                options: ["Prayer", "Shahada (Faith)", "Hajj", "Zakat"],
+                correct: 1
+            },
+            {
+                question: "In which month do Muslims fast?",
+                options: ["Shawwal", "Ramadan", "Dhul Hijjah", "Muharram"],
+                correct: 1
+            },
+            {
+                question: "What does 'Bismillah' mean?",
+                options: ["Peace be upon you", "In the name of Allah", "All praise to Allah", "Allah is great"],
+                correct: 1
+            },
+            {
+                question: "How many pillars of Islam are there?",
+                options: ["4", "5", "6", "7"],
+                correct: 1
+            },
+            {
+                question: "What is the holy book of Islam?",
+                options: ["Torah", "Bible", "Quran", "Vedas"],
+                correct: 2
+            },
+            {
+                question: "What is the direction of prayer called?",
+                options: ["Qibla", "Minbar", "Mihrab", "Minaret"],
+                correct: 0
+            },
+            {
+                question: "What does 'Alhamdulillah' mean?",
+                options: ["In the name of Allah", "All praise to Allah", "Allah is great", "Peace be upon you"],
+                correct: 1
+            },
+            {
+                question: "What is the pilgrimage to Mecca called?",
+                options: ["Umrah", "Hajj", "Jihad", "Tawaf"],
+                correct: 1
+            },
+            {
+                question: "What is the Arabic word for charity?",
+                options: ["Salah", "Sawm", "Zakat", "Hajj"],
+                correct: 2
+            }
+        ];
+
+        // Prayer times (example times)
+        const prayerTimes = {
+            'Fajr': '5:30 AM',
+            'Dhuhr': '12:30 PM', 
+            'Asr': '4:00 PM',
+            'Maghrib': '6:45 PM',
+            'Isha': '8:15 PM'
+        };
+
+        // Initialize the app when page loads
+        document.addEventListener('DOMContentLoaded', function() {
+            updateIslamicDate();
+            updateCurrentTime();
+            setInterval(updateCurrentTime, 1000);
+            initializePrayerTimes();
+            showIslamicPhrases();
+        });
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            if (modalId === 'gamesModal') {
+                showGamesMenu();
+            }
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).style.display = 'none';
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                event.target.style.display = 'none';
+            }
+        }
+
+        // Prayer functions
+        function initializePrayerTimes() {
+            const container = document.getElementById('prayer-times-container');
+            const prayers = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+            const descriptions = ['Dawn Prayer', 'Noon Prayer', 'Afternoon Prayer', 'Sunset Prayer', 'Night Prayer'];
+            
+            container.innerHTML = '';
+            
+            prayers.forEach((prayer, index) => {
+                const card = document.createElement('div');
+                card.className = 'prayer-card';
+                card.innerHTML = `
+                    <div class="prayer-name">${prayer}</div>
+                    <div>${descriptions[index]}</div>
+                    <div style="margin-top: 10px; font-size: 1.1rem; font-weight: bold;">${prayerTimes[prayer]}</div>
+                `;
+                container.appendChild(card);
+            });
+            
+            highlightCurrentPrayer();
+        }
+
+        function highlightCurrentPrayer() {
+            const now = new Date();
+            const currentTime = now.getHours() * 60 + now.getMinutes();
+            
+            // Convert prayer times to minutes for comparison
+            const times = {
+                'Fajr': 5 * 60 + 30,
+                'Dhuhr': 12 * 60 + 30,
+                'Asr': 16 * 60,
+                'Maghrib': 18 * 60 + 45,
+                'Isha': 20 * 60 + 15
+            };
+            
+            const prayers = Object.keys(times);
+            let currentPrayer = 'Isha'; // Default to last prayer
+            
+            for (let i = 0; i < prayers.length; i++) {
+                if (currentTime < times[prayers[i]]) {
+                    currentPrayer = prayers[i];
+                    break;
+                }
+            }
+            
+            // Add highlighting to current prayer
+            const prayerCards = document.querySelectorAll('.prayer-card');
+            prayerCards.forEach((card, index) => {
+                if (prayers[index] === currentPrayer) {
+                    card.classList.add('current-prayer');
+                } else {
+                    card.classList.remove('current-prayer');
+                }
+            });
+        }
+
+        function updateCurrentTime() {
+            const now = new Date();
+            const timeString = now.toLocaleTimeString('en-US', { 
+                hour: '2-digit', 
+                minute: '2-digit',
+                second: '2-digit',
+                hour12: true 
+            });
+            
+            const timeElement = document.getElementById('current-time');
+            if (timeElement) {
+                timeElement.textContent = `Current Time: ${timeString}`;
+            }
+            
+            // Update prayer highlighting every minute
+            if (now.getSeconds() === 0) {
+                highlightCurrentPrayer();
+            }
+        }
+
+        function updateIslamicDate() {
+            const islamicMonths = [
+                "Muharram", "Safar", "Rabi' al-awwal", "Rabi' al-thani",
+                "Jumada al-awwal", "Jumada al-thani", "Rajab", "Sha'ban",
+                "Ramadan", "Shawwal", "Dhu al-Qi'dah", "Dhu al-Hijjah"
+            ];
+            
+            const today = new Date();
+            const islamicYear = 1446; // Approximate current Islamic year
+            const currentMonth = islamicMonths[today.getMonth() % 12];
+            
+            document.getElementById('islamic-date').textContent = `📅 ${currentMonth} ${islamicYear} AH`;
+        }
+
+        function showIslamicPhrases() {
+            const phrases = [
+                "Bismillah - In the name of Allah",
+                "Alhamdulillah - All praise to Allah", 
+                "SubhanAllah - Glory be to Allah",
+                "La hawla wa la quwwata illa billah - There is no power except with Allah",
+                "Astaghfirullah - I seek forgiveness from Allah"
+            ];
+            
+            let phraseIndex = 0;
+            setInterval(() => {
+                console.log(`🌟 ${phrases[phraseIndex]}`);
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+            }, 8000);
+        }
+
+        // Greeting functions
+        function playGreetingSound(type) {
+            if (type === 'salam') {
+                alert('🔊 As-Salamu Alaikum\n(Ah-sah-LAH-mu ah-LAY-kum)\n\nPractice saying this beautiful greeting!');
+            } else if (type === 'reply') {
+                alert('🔊 Wa Alaikum As-Salam\n(Wah ah-LAY-kum ah-sah-LAHM)\n\nThis is how you reply to the greeting!');
+            }
+        }
+
+        // Quiz functions
+        function startQuiz() {
+            quizStarted = true;
+            currentQuestion = 0;
+            score = 0;
+            document.getElementById('score').textContent = '0';
+            document.getElementById('quiz-results').style.display = 'none';
+            document.getElementById('quiz-action-btn').textContent = 'Next Question';
+            document.getElementById('quiz-action-btn').onclick = nextQuestion;
+            loadQuestion();
+        }
+
+        function loadQuestion() {
+            if (currentQuestion < quizQuestions.length) {
+                const question = quizQuestions[currentQuestion];
+                document.getElementById('question-text').textContent = `Question ${currentQuestion + 1}: ${question.question}`;
+                
+                const optionsContainer = document.getElementById('options-container');
+                optionsContainer.innerHTML = '';
+                
+                question.options.forEach((option, index) => {
+                    const optionDiv = document.createElement('div');
+                    optionDiv.className = 'option';
+                    optionDiv.textContent = option;
+                    optionDiv.onclick = () => selectOption(index, optionDiv);
+                    optionsContainer.appendChild(optionDiv);
+                });
+                
+                selectedOption = null;
+                document.getElementById('quiz-action-btn').textContent = 'Next Question';
+            } else {
+                showQuizResults();
+            }
+        }
+
+        function selectOption(index, element) {
+            if (selectedOption !== null) return; // Prevent multiple selections
+            
+            // Clear previous selections
+            document.querySelectorAll('.option').forEach(opt => {
+                opt.classList.remove('correct', 'incorrect');
+                opt.style.pointerEvents = 'none';
+            });
+            
+            selectedOption = index;
+            const correct = quizQuestions[currentQuestion].correct;
+            
+            if (index === correct) {
+                element.classList.add('correct');
+                score++;
+                document.getElementById('score').textContent = score;
+            } else {
+                element.classList.add('incorrect');
+                document.querySelectorAll('.option')[correct].classList.add('correct');
+            }
+            
+            // Enable next button
+            setTimeout(() => {
+                document.getElementById('quiz-action-btn').disabled = false;
+            }, 1000);
+        }
+
+        function nextQuestion() {
+            if (selectedOption !== null) {
+                currentQuestion++;
+                loadQuestion();
+                // Re-enable option clicking
+                setTimeout(() => {
+                    document.querySelectorAll('.option').forEach(opt => {
+                        opt.style.pointerEvents = 'auto';
+                    });
+                }, 100);
+            } else {
+                alert('Please select an answer first!');
+            }
+        }
+
+        function resetQuiz() {
+            quizStarted = false;
+            currentQuestion = 0;
+            score = 0;
+            selectedOption = null;
+            document.getElementById('score').textContent = '0';
+            document.getElementById('question-text').textContent = 'Click "Start Quiz" to begin!';
+            document.getElementById('options-container').innerHTML = '';
+            document.getElementById('quiz-results').style.display = 'none';
+            document.getElementById('quiz-action-btn').textContent = 'Start Quiz';
+            document.getElementById('quiz-action-btn').onclick = startQuiz;
+        }
+
+        function showQuizResults() {
+            const percentage = Math.round((score / quizQuestions.length) * 100);
+            document.getElementById('final-score').textContent = `You scored ${score}/${quizQuestions.length} (${percentage}%)`;
+            
+            let message = '';
+            if (percentage >= 80) {
+                message = '🌟 Excellent! MashAllah! You know Islam very well!';
+            } else if (percentage >= 60) {
+                message = '👍 Good job! Keep learning about Islam!';
+            } else {
+                message = '📚 Keep studying and try again! Learning is a journey!';
+            }
+            
+            document.getElementById('performance-message').textContent = message;
+            document.getElementById('quiz-results').style.display = 'block';
+            document.getElementById('question-text').textContent = 'Quiz completed! See your results below.';
+            document.getElementById('options-container').innerHTML = '';
+            document.getElementById('quiz-action-btn').textContent = 'Start New Quiz';
+            document.getElementById('quiz-action-btn').onclick = startQuiz;
+        }
+
+        // Game functions
+        function showGamesMenu() {
+            document.getElementById('games-menu').style.display = 'grid';
+            document.getElementById('memory-game-container').style.display = 'none';
+            document.getElementById('word-game-container').style.display = 'none';
+            document.getElementById('color-game-container').style.display = 'none';
+        }
+
+        // Memory game functions
+        function showMemoryGame() {
+            document.getElementById('games-menu').style.display = 'none';
+            document.getElementById('memory-game-container').style.display = 'block';
+            initMemoryGame();
+        }
+
+        function initMemoryGame() {
+            memoryCards = [...memorySymbols, ...memorySymbols];
+            memoryCards = shuffleArray(memoryCards);
+            flippedCards = [];
+            matches = 0;
+            attempts = 0;
+            
+            document.getElementById('matches').textContent = '0';
+            document.getElementById('attempts').textContent = '0';
+            
+            const board = document.getElementById('memory-board');
+            board.innerHTML = '';
+            
+            memoryCards.forEach((symbol, index) => {
+                const card = document.createElement('div');
+                card.className = 'memory-card';
+                card.textContent = '?';
+                card.dataset.symbol = symbol;
+                card.dataset.index = index;
+                card.onclick = () => flipCard(card);
+                board.appendChild(card);
+            });
+        }
+
+        function flipCard(card) {
+            if (flippedCards.length < 2 && !card.classList.contains('flipped') && !card.classList.contains('matched')) {
+                card.classList.add('flipped');
+                card.textContent = card.dataset.symbol;
+                flippedCards.push(card);
+                
+                if (flippedCards.length === 2) {
+                    attempts++;
+                    document.getElementById('attempts').textContent = attempts;
+                    
+                    setTimeout(() => {
+                        if (flippedCards[0].dataset.symbol === flippedCards[1].dataset.symbol) {
+                            matches++;
+                            document.getElementById('matches').textContent = matches;
+                            flippedCards.forEach(c => c.classList.add('matched'));
+                            flippedCards = [];
+                            
+                            if (matches === 8) {
+                                setTimeout(() => {
+                                    alert(`🎉 Congratulations! You completed the memory game in ${attempts} attempts! MashAllah!`);
+                                }, 500);
+                            }
+                        } else {
+                            flippedCards.forEach(c => {
+                                c.classList.remove('flipped');
+                                c.textContent = '?';
+                            });
+                            flippedCards = [];
+                        }
+                    }, 1000);
+                }
+            }
+        }
+
+        function resetMemoryGame() {
+            initMemoryGame();
+        }
+
+        function shuffleArray(array) {
+            const newArray = [...array];
+            for (let i = newArray.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+            }
+            return newArray;
+        }
+
+        // Word game functions
+        function showWordGame() {
+            document.getElementById('games-menu').style.display = 'none';
+            document.getElementById('word-game-container').style.display = 'block';
+            initWordGame();
+        }
+
+        function initWordGame() {
+            currentWordIndex = 0;
+            wordScore = 0;
+            wordsCompleted = 0;
+            document.getElementById('word-score').textContent = '0';
+            document.getElementById('words-completed').textContent = '0';
+            loadWord();
+        }
+
+        function loadWord() {
+            if (currentWordIndex < islamicWords.length) {
+                const word = islamicWords[currentWordIndex];
+                document.getElementById('word-hint').textContent = word.hint;
+                currentWordProgress = new Array(word.word.length).fill('_');
+                updateWordDisplay();
+                createLetterButtons(word.word);
+            } else {
+                alert(`🎉 Congratulations! You completed all words!\nFinal Score: ${wordScore} points\nMashAllah!`);
+                initWordGame();
+            }
+        }
+
+        function updateWordDisplay() {
+            document.getElementById('word-display').textContent = currentWordProgress.join(' ');
+        }
+
+        function createLetterButtons(word) {
+            const container = document.getElementById('letters-container');
+            container.innerHTML = '';
+            
+            // Create alphabet of available letters (including word letters and some extras)
+            const wordLetters = [...new Set(word.split(''))];
+            const extraLetters = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M', 'N', 'O', 'P', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'];
+            const availableLetters = [...wordLetters, ...extraLetters.filter(l => !wordLetters.includes(l)).slice(0, 8)];
+            
+            shuffleArray(availableLetters).forEach(letter => {
+                const btn = document.createElement('button');
+                btn.className = 'letter-btn';
+                btn.textContent = letter;
+                btn.onclick = () => selectLetter(letter, btn);
+                container.appendChild(btn);
+            });
+        }
+
+        function selectLetter(letter, button) {
+            const word = islamicWords[currentWordIndex].word;
+            let found = false;
+            
+            for (let i = 0; i < word.length; i++) {
+                if (word[i] === letter && currentWordProgress[i] === '_') {
+                    currentWordProgress[i] = letter;
+                    found = true;
+                    wordScore += 10;
+                }
+            }
+            
+            if (found) {
+                button.style.background = '#2ecc71';
+                updateWordDisplay();
+                document.getElementById('word-score').textContent = wordScore;
+                
+                if (!currentWordProgress.includes('_')) {
+                    wordsCompleted++;
+                    document.getElementById('words-completed').textContent = wordsCompleted;
+                    setTimeout(() => {
+                        alert(`🎉 Correct! "${word}" - ${islamicWords[currentWordIndex].meaning}`);
+                        currentWordIndex++;
+                        loadWord();
+                    }, 1000);
+                }
+            } else {
+                button.style.background = '#e74c3c';
+                wordScore = Math.max(0, wordScore - 5);
+                document.getElementById('word-score').textContent = wordScore;
+            }
+            
+            button.disabled = true;
+        }
+
+        function resetWordGame() {
+            initWordGame();
+        }
+
+        // Coloring game functions
+        function showColorGame() {
+            document.getElementById('games-menu').style.display = 'none';
+            document.getElementById('color-game-container').style.display = 'block';
+            initColorGame();
+        }
+
+        function initColorGame() {
+            canvas = document.getElementById('coloring-canvas');
+            ctx = canvas.getContext('2d');
+            
+            // Create color palette
+            const palette = document.getElementById('color-palette');
+            palette.innerHTML = '';
+            
+            colors.forEach(color => {
+                const colorBtn = document.createElement('div');
+                colorBtn.className = 'color-btn';
+                colorBtn.style.backgroundColor = color;
+                colorBtn.onclick = () => selectColor(color, colorBtn);
+                if (color === currentColor) {
+                    colorBtn.classList.add('selected');
+                }
+                palette.appendChild(colorBtn);
+            });
+            
+            drawColoringDesign();
+            setupCanvasDrawing();
+        }
+
+        function selectColor(color, button) {
+            currentColor = color;
+            document.querySelectorAll('.color-btn').forEach(btn => btn.classList.remove('selected'));
+            button.classList.add('selected');
+        }
+
+        function setupCanvasDrawing() {
+            canvas.addEventListener('mousedown', startDrawing);
+            canvas.addEventListener('mousemove', draw);
+            canvas.addEventListener('mouseup', stopDrawing);
+            canvas.addEventListener('mouseout', stopDrawing);
+            
+            // Touch events for mobile
+            canvas.addEventListener('touchstart', handleTouch);
+            canvas.addEventListener('touchmove', handleTouch);
+            canvas.addEventListener('touchend', stopDrawing);
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            draw(e);
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            
+            const rect = canvas.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            
+            ctx.lineWidth = 5;
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = currentColor;
+            
+            ctx.lineTo(x, y);
+            ctx.stroke();
+            ctx.beginPath();
+            ctx.moveTo(x, y);
+        }
+
+        function stopDrawing() {
+            if (isDrawing) {
+                isDrawing = false;
+                ctx.beginPath();
+            }
+        }
+
+        function handleTouch(e) {
+            e.preventDefault();
+            const touch = e.touches[0];
+            const mouseEvent = new MouseEvent(e.type === 'touchstart' ? 'mousedown' : 
+                                            e.type === 'touchmove' ? 'mousemove' : 'mouseup', {
+                clientX: touch.clientX,
+                clientY: touch.clientY
+            });
+            canvas.dispatchEvent(mouseEvent);
+        }
+
+        function drawColoringDesign() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.strokeStyle = '#000000';
+            ctx.lineWidth = 2;
+            
+            // Draw different Islamic designs based on currentDesign
+            switch (currentDesign % 3) {
+                case 0:
+                    drawMosque();
+                    break;
+                case 1:
+                    drawIslamicPattern();
+                    break;
+                case 2:
+                    drawCrescentAndStar();
+                    break;
+            }
+        }
+
+        function drawMosque() {
+            // Simple mosque outline
+            ctx.beginPath();
+            // Base
+            ctx.rect(100, 250, 200, 120);
+            // Dome
+            ctx.arc(200, 250, 50, Math.PI, 0);
+            // Minaret
+            ctx.rect(80, 150, 20, 100);
+            ctx.rect(320, 150, 20, 100);
+            // Minaret tops
+            ctx.arc(90, 150, 10, Math.PI, 0);
+            ctx.arc(330, 150, 10, Math.PI, 0);
+            ctx.stroke();
+        }
+
+        function drawIslamicPattern() {
+            // Simple geometric pattern
+            ctx.beginPath();
+            for (let i = 0; i < 8; i++) {
+                const angle = (i * Math.PI * 2) / 8;
+                const x = 200 + Math.cos(angle) * 100;
+                const y = 200 + Math.sin(angle) * 100;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+            }
+            ctx.closePath();
+            
+            // Inner pattern
+            for (let i = 0; i < 8; i++) {
+                const angle = (i * Math.PI * 2) / 8;
+                const x1 = 200 + Math.cos(angle) * 50;
+                const y1 = 200 + Math.sin(angle) * 50;
+                const x2 = 200 + Math.cos(angle) * 100;
+                const y2 = 200 + Math.sin(angle) * 100;
+                ctx.moveTo(x1, y1);
+                ctx.lineTo(x2, y2);
+            }
+            ctx.stroke();
+        }
+
+        function drawCrescentAndStar() {
+            // Crescent moon
+            ctx.beginPath();
+            ctx.arc(150, 200, 60, 0.5 * Math.PI, 1.5 * Math.PI);
+            ctx.arc(170, 200, 40, 1.5 * Math.PI, 0.5 * Math.PI);
+            ctx.stroke();
+            
+            // Star
+            ctx.beginPath();
+            for (let i = 0; i < 5; i++) {
+                const angle = (i * Math.PI * 2) / 5 - Math.PI / 2;
+                const x = 280 + Math.cos(angle) * 40;
+                const y = 200 + Math.sin(angle) * 40;
+                if (i === 0) ctx.moveTo(x, y);
+                else ctx.lineTo(x, y);
+                
+                const innerAngle = ((i + 0.5) * Math.PI * 2) / 5 - Math.PI / 2;
+                const innerX = 280 + Math.cos(innerAngle) * 20;
+                const innerY = 200 + Math.sin(innerAngle) * 20;
+                ctx.lineTo(innerX, innerY);
+            }
+            ctx.closePath();
+            ctx.stroke();
+        }
+
+        function clearCanvas() {
+            drawColoringDesign();
+        }
+
+        function nextColoringPage() {
+            currentDesign++;
+            drawColoringDesign();
+        }
+    </script>
+</body>
+</html>
